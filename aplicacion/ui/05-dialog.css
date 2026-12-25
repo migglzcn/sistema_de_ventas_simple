@@ -1,0 +1,119 @@
+.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:20;isolation:isolate;padding:35px 24px 23px;
+  background:#071b3e61;backdrop-filter:blur(3px);animation:appear .16s ease}
+.overlay.behind{backdrop-filter:none}
+.overlay.behind+.overlay{background:#071d413b}
+.dialog{display:flex;flex-direction:column;width:min(540px,100%);max-height:calc(100vh - 66px);background:#fff;border-radius:19px;
+  box-shadow:0 20px 76px #071c4654,0 3px 25px #122f5514;outline:none;animation:pop .17s ease-out;--inner:25px;
+  --formgap:17px;overflow:visible}
+@keyframes pop{from{opacity:.3;translate:0 6px}to{opacity:1;translate:0 0}}
+.dialog.small{width:min(450px,100%)}
+.dialog.medium{width:min(605px,100%)}
+.dialog.large{width:min(794px,100%)}
+.dialog.wide{width:min(1040px,100%)}
+.dialog-head,.dialog-foot{padding:19px var(--inner);border-bottom:1px solid var(--line);flex:none;display:flex;align-items:center;gap:13px}
+.dialog-head h2{font-weight:660;font-size:19.5px;letter-spacing:-.55px;overflow-wrap:anywhere}
+.dialog-head p{font-size:13px;margin-top:2px;overflow-wrap:anywhere}
+.dialog-head .square{border-radius:12px;width:42px;height:42px}
+.dialog-head .icon-btn{margin-left:auto;margin-right:-4px}
+.demo-pill{color:#8a5407;background:#fff5dc;line-height:20px;font-size:11.7px;padding:2px 9px;font-weight:595;border:1px solid #ffe3ae;border-radius:7px}
+.dialog-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:var(--inner)}
+.dialog-foot{border-top:1px solid var(--line);border-bottom:none;justify-content:flex-end;gap:10px;padding-top:16px;padding-bottom:17px}
+.dialog-foot .left-btn,.dialog-foot .foot-note{margin-right:auto}
+.dialog-foot .plain{margin-left:-11px}
+.dialog-foot .icon-btn{border:1px solid var(--line);height:39px;width:39px}
+.foot-note{display:flex;align-items:center;gap:7px;font-size:12.7px;color:var(--muted)}
+.confirm-text{color:var(--sub);line-height:1.65;white-space:pre-line}
+.field,.form-stack{display:flex;flex-direction:column;gap:7px;min-width:0}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--formgap) 16px}
+.form-stack{gap:var(--formgap)}
+.field>label,.mini-label{font-size:13.3px;font-weight:585;color:#314561;line-height:1.4}
+.field>label span{color:#70829b;font-size:12px;font-weight:460}
+.field>small{font-size:12.1px}
+.field textarea{font-size:13.7px}
+.hint{margin-top:14px}
+.amount-input{display:flex;align-items:center;min-width:0;gap:6px;border:1px solid #d5dfec;border-radius:9px;background:white;padding:0 12px}
+.amount-input>span{color:#677d9d;font-size:14px;user-select:none;flex:none}
+.amount-input input,.amount-input input:focus{border:0;box-shadow:none!important;padding:0;flex:1;min-width:0;height:38px}
+.combo{position:relative;min-width:0;flex:1}
+.combo input{padding-right:30px;text-overflow:ellipsis}
+.combo>.icon-btn,.combo-down{position:absolute;right:5px;top:50%;translate:0 -50%;width:26px;height:27px;color:#687f9f;border-radius:6px}
+.combo-list{position:fixed;z-index:100;max-width:calc(100vw - 40px)}
+.combo-empty,.light-note{color:#657997;padding:14px 11px;font-size:13px}
+.dialog-error{padding:0 var(--inner) 14px;flex:none}
+.alert{display:flex;gap:9px;align-items:flex-start;padding:12px 14px;border-radius:10px;font-size:13.2px;line-height:1.55;background:#fff0f2;border:1px solid #fbd7de;color:#a1293b;overflow-wrap:anywhere}
+.alert svg{margin-top:2px}
+.alert.warn{background:#fff8e9;color:#8f5702;border-color:#fae6bd}
+.alert.info{background:#eff5ff;color:#2454a3;border-color:#d8e6fc}
+.dialog-body>*+.alert,.dialog-body>.alert+.field{margin-top:16px}
+.toast{position:fixed;z-index:300;bottom:25px;left:50%;translate:-50% 0;max-width:min(640px,80%);display:flex;align-items:center;gap:11px;
+  color:white;background:#10294b;padding:11px 12px 11px 17px;border-radius:12px;box-shadow:0 10px 26px #10213f2a;font-size:13.6px;animation:pop .15s ease}
+.toast>svg{color:#51e8ca}
+.toast.error{background:#962f42}
+.overlay~.toast{bottom:auto;top:11px;padding-top:8px;padding-bottom:8px;font-size:13px;pointer-events:none}
+.overlay~.toast .icon-btn{display:none}
+.toast.error>svg{color:#ffd7df}
+.toast>.icon-btn{height:23px;width:23px;color:#e8eff9;margin-left:4px}
+.toast>.icon-btn:hover{background:#ffffff17;color:white}
+.quick-actions{margin:15px 0 5px;gap:10px}
+.quick-actions .btn{font-size:13px;padding:0 12px;height:35px}
+.search-dialog .search input{height:44px;font-size:14px}
+.result-list{display:flex;flex-direction:column;margin-top:8px}
+.result-list h3{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:12px 0 7px}
+.result-list>button{display:flex;align-items:center;gap:13px;padding:12px 8px;border-radius:9px;font-size:13.5px}
+.result-list>button:hover,.result-list>button:focus-visible{background:#f2f7fe}
+.result-list>button>svg{color:var(--dim)}
+.result-list>button>b{font-size:13px}
+.sub-head{display:flex;align-items:center;justify-content:space-between;margin:21px 0 8px}
+.mini-label{display:block;color:var(--muted);font-size:12px;font-weight:480;margin-bottom:3px}
+.client-heading{margin-bottom:17px;user-select:text}
+.client-heading h3,.client-heading .name-link{font-size:17px;font-weight:630}
+.name-link{display:inline-flex;max-width:100%;color:var(--ink);white-space:normal;text-align:left;overflow-wrap:anywhere}
+.name-link:hover{color:var(--blue)}
+.client-heading .small-text{margin-top:4px}
+.detail-stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:18px 0;background:#f5f8fd;border-radius:12px;margin:0 0 21px;gap:0;user-select:text}
+.detail-stat>div{padding-left:21px;min-width:0}
+.detail-stat>div+div{border-left:1px solid #dce5f4}
+.detail-stat span{display:block;color:var(--muted);font-size:12.5px;margin-bottom:3px}
+.detail-stat b{font-size:clamp(16px,1.6vw,20px);letter-spacing:-.5px;font-weight:660;overflow-wrap:anywhere}
+.inner-table{margin-top:12px;margin-bottom:9px;border:1px solid #e6edf5;border-radius:10px}
+.inner-table tr>th{border-top:none}
+.inner-table td,.inner-table th{font-size:13.4px;padding-top:11px;padding-bottom:11px;height:auto}
+.inner-table tr>:first-child{padding-left:14px}
+.inner-table tr>:last-child{padding-right:14px}
+.inner-table th{font-size:12.3px}
+.note-text{margin:14px 0;padding:12px 14px;border-radius:9px;background:#f5f8fd;color:#415977;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+.movement{gap:12px;display:flex;align-items:center;padding:11px 0;user-select:text}
+.movement+.movement{border-top:1px solid var(--line)}
+.movement .square{width:34px;height:34px;border-radius:50%}
+.movement strong{font-size:13px}
+.movement b{font-size:14px}
+.movement .mini-actions{width:102px}
+.movement.canceled>.square{background:#edf2f8;color:var(--muted)}
+.void-zone{display:flex;align-items:center;padding-top:16px;border-top:1px solid var(--line);margin-top:14px}
+.payment-balance{border:1px solid #dbe9ff;background:#f5f9ff;padding:17px 20px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;margin-bottom:19px}
+.payment-balance strong{font-size:24px;color:var(--blue);font-weight:670;letter-spacing:-.6px}
+.remaining{font-size:14px;font-weight:555;padding-top:16px;margin-top:20px;border-top:1px solid var(--line)}
+.remaining b{font-size:18px}
+.remaining .error-text{font-size:14px}
+.contact-row{flex-wrap:wrap;gap:8px 20px;user-select:text}
+.contact-row:not(:empty){margin-bottom:16px}
+.contact-row span{display:inline-flex;align-items:center;gap:6px;overflow-wrap:anywhere;font-size:13px;color:#405573}
+.contact-row svg{color:var(--dim)}
+.customer-tabs{margin-bottom:6px;flex-wrap:wrap}
+.customer-tabs .tabs{gap:19px}
+.customer-tabs .tabs button{font-size:13.5px}
+.customer-tabs .btn{padding-left:10px;padding-right:10px}
+.dialog .pagination{padding-left:0;padding-right:0;padding-bottom:0}
+.dialog .task-line{font-size:13.5px}
+@media(max-height:690px){
+  .dialog{--inner:20px;--formgap:13px;max-height:calc(100vh - 52px)}
+  .dialog-head{padding-top:14px;padding-bottom:13px}
+  .dialog-foot{padding-top:12px;padding-bottom:12px}
+  .dialog-head .square{width:36px;height:36px}
+  .dialog-head h2{font-size:18px}
+  .dialog .field{gap:5px}
+  .overlay{padding:32px 18px 14px}
+  .detail-stat{padding:13px 0;margin-bottom:16px}
+  .toast{bottom:16px}
+}
+

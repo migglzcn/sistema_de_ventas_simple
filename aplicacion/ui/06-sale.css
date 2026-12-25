@@ -1,0 +1,68 @@
+.sale-form .dialog-body{padding:0}
+.sale-layout{display:grid;grid-template-columns:minmax(0,1fr) 312px;min-height:385px}
+.sale-left,.sale-right{display:flex;flex-direction:column;min-width:0;gap:20px;padding:var(--inner)}
+.sale-left{padding-right:22px}
+.sale-right{background:#f6f9fe;border-left:1px solid var(--line);gap:17px;padding-top:23px}
+.sale-right>.field{gap:8px}
+.credit-pair{display:grid;gap:17px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.sale-form .foot-note b{margin-left:5px;color:var(--ink);font-size:14px}
+.client-row{display:grid;grid-template-columns:minmax(0,1fr) 165px;gap:16px}
+.client-input{display:flex;align-items:center;gap:7px}
+.line-items{display:flex;flex-direction:column;gap:10px}
+.line-labels,.line-row{display:grid;grid-template-columns:minmax(0,1fr) 66px 94px minmax(84px,auto) 28px;gap:9px;align-items:center}
+.line-labels{padding:4px 0 0;font-size:12.6px;font-weight:590;line-height:1.4;color:#435977}
+.line-labels span:nth-child(2),.line-labels span:nth-child(3),.line-labels span:nth-child(4){text-align:right;padding-right:3px}
+.line-row input{height:38px;font-size:13.4px;padding-left:10px;padding-right:10px}
+.line-row .combo input{padding-right:30px}
+.line-row>input,.line-row .line-amount{text-align:right}
+.line-row .line-amount{font-size:13.5px;letter-spacing:-.2px;font-weight:615}
+.line-row .line-amount.smaller{font-size:12px}
+.line-row .icon-btn{width:28px;height:28px}
+.line-row>.icon-btn:hover:not(:disabled){color:var(--red);background:#ffedf0}
+.add-line{height:36px;gap:7px;border:1px dashed #b0c9f5;border-radius:9px;color:#205ecc;font-size:13px;font-weight:590;margin-top:-6px}
+.add-line:hover:not(:disabled){background:#f3f8ff;border-color:#6094ec}
+.sale-left>.field:last-child{margin-top:auto}
+.sale-left textarea{min-height:72px}
+.switcher{display:flex;align-items:center;background:#e6edf9;border-radius:10px;padding:4px;gap:2px}
+.switcher button{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;height:34px;color:#58708f;font-size:13.5px;font-weight:560;border-radius:7px}
+.switcher button.active{background:white;color:#185fdc;box-shadow:0 1px 5px #102c571b;font-weight:620}
+.switcher button:hover{color:var(--blue)}
+.sale-summary{display:flex;flex-direction:column;gap:12px;padding-top:18px;border-top:1px solid #dae3f1;margin-top:auto;font-size:13.4px;color:#405674}
+.sale-summary .amount-input{width:120px}
+.sale-summary input{text-align:right;height:32px}
+.sale-summary b,.sale-summary strong{color:var(--ink);font-size:14.3px}
+.grand-total{padding-top:13px;border-top:1px dashed #c6d4ea}
+.grand-total>b{font-size:18px;font-weight:660;letter-spacing:-.6px}
+.grand-total>b:last-child{font-size:20px}
+.sale-summary .blue-text>*{color:inherit}
+.summary-note{display:flex;align-items:center;gap:6px;font-size:12px;color:#427563}
+@media(max-width:1070px){
+  .sale-layout{grid-template-columns:minmax(0,1fr) 280px}
+  .sale-form{--inner:20px}
+  .line-labels,.line-row{grid-template-columns:minmax(0,1fr) 58px 79px minmax(79px,auto) 25px;gap:7px}
+  .line-labels{font-size:12px}
+  .line-row input{font-size:13px;padding-left:8px;padding-right:8px}
+  .line-row .line-amount{font-size:13px}
+  .client-row{grid-template-columns:minmax(0,1fr) 150px;gap:12px}
+}
+@media(max-height:725px){
+  .sale-form .dialog-head{padding-top:13px;padding-bottom:13px}
+  .sale-layout{min-height:325px}
+  .sale-left{gap:16px}
+  .sale-right{gap:12px;padding-top:16px;padding-bottom:16px}
+  .credit-pair{gap:12px}
+  .sale-right>.field{gap:5px}
+  .sale-summary{gap:7px;padding-top:12px}
+  .grand-total{padding-top:8px}
+  .sale-right .amount-input input,.sale-right .switcher button{height:31px}
+  .sale-right select,.sale-right input[type=date]{height:36px;padding-top:6px;padding-bottom:6px}
+}
+@media(max-height:680px){
+  .credit-pair{grid-template-columns:139px minmax(0,1fr);gap:10px}
+  .credit-pair .field>label span{display:none}
+  .credit-pair .amount-input{padding:0 8px}
+  .credit-pair .amount-input input{height:34px}
+  .credit-pair input[type=date]{padding-left:9px;padding-right:8px;font-size:13px;min-width:0}
+  .sale-left textarea{min-height:60px}
+}
+

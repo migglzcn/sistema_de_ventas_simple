@@ -1,0 +1,28 @@
+{
+  "name": "crm-de-ventas",
+  "productName": "CRM de Ventas",
+  "version": "1.0.0",
+  "description": "Ventas de contado y a crédito con clientes, cobros y reportes locales.",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.cjs",
+    "start": "node scripts/start.cjs",
+    "package": "node scripts/build.mjs && node scripts/stage.mjs && node scripts/installer.mjs",
+    "test:ui": "node tests/ui.cjs",
+    "test:review": "node tests/review.cjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.3",
+    "lucide": "1.8.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "electron": "43.1.0",
+    "playwright": "1.62.1",
+    "sharp": "0.35.5",
+    "rolldown": "1.2.16"
+  }
+}
